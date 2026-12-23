@@ -141,6 +141,14 @@ namespace BetterTracking
             OnWidgetSelect.RemoveListener(OnWidgetSelected);
             OnWidgetAwake.RemoveListener(OnWidgetAwaken);
 
+            // An event keeps the listeners of its last call until the next one
+            OnWidgetSelect.Invoke(null);
+            OnWidgetAwake.Invoke(null);
+
+            // The stock list was taken out of the tracking station UI, so it is not destroyed with it
+            if (_OldTrackingList != null)
+                Destroy(_OldTrackingList);
+
             GameEvents.onNewVesselCreated.Remove(OnVesselCreate);
             GameEvents.onVesselDestroy.Remove(OnVesselDestroy);
             GameEvents.onKnowledgeChanged.Remove(OnKnowledgeChange);
